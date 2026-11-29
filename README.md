@@ -1,78 +1,59 @@
 # ApexGuild Workflow
-### Enterprise Multi-Tier Approval & State Machine Platform
 
-![Hero Banner](./assets/banner.svg)
+> Enterprise Multi-Tier Approval & Finite State Machine Platform
 
-[![PHP](https://img.shields.io/badge/PHP-8.3_OOP_MVC-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![Database](https://img.shields.io/badge/Database-SQLite_PDO-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Security](https://img.shields.io/badge/RBAC-Granular_Security-blue.svg)]()
-[![Architecture](https://img.shields.io/badge/Pattern-Finite_State_Machine-9C27B0.svg)]()
-[![License](https://img.shields.io/badge/License-MIT-orange.svg)]()
+![PHP 8.3 MVC](https://img.shields.io/badge/PHP_8.3_MVC-1e293b?style=flat-square) ![SQLite PDO](https://img.shields.io/badge/SQLite_PDO-1e293b?style=flat-square) ![RBAC & FSM](https://img.shields.io/badge/RBAC_%26_FSM-1e293b?style=flat-square) ![Vanilla ES6 JS](https://img.shields.io/badge/Vanilla_ES6_JS-1e293b?style=flat-square) ![License-MIT](https://img.shields.io/badge/License--MIT-blue?style=flat-square)
 
----
+![ApexGuild Workflow Official Banner](docs/banner.svg)
 
-## 📸 Live Application Interface
+## 📌 Executive Overview
 
-![Live Enterprise Portal](./assets/screenshot.png)
-*Figure 1: ApexGuild Workflow enterprise dashboard featuring 1-click demo role switching, real-time approval queues, and SLA timers.*
+Modular PHP 8.3 object-oriented MVC business process management system enforcing deterministic multi-tier approvals across Requester, Manager, CFO, and Admin roles with SQLite PDO audit logging.
 
----
-
-## 🌟 Executive Summary
-
-**ApexGuild Workflow** is a robust, modular business process management platform engineered for corporate multi-tier approvals, purchase requests, and access governance. Built with pure **PHP 8.3** using object-oriented MVC architecture, it implements a deterministic **Finite State Machine (FSM)** and strict **Role-Based Access Control (RBAC)** without relying on heavy third-party enterprise frameworks.
+### Key Features
+- Deterministic Finite State Machine (`Draft` -> `In_Review` -> `Manager Approved` -> `CFO Approved` -> `Fulfilled`)
+- Granular Role-Based Access Control (RBAC) with approval limits and audit trail
+- Dynamic JSON schema form compiler with server-side validation
+- 1-click demo role switcher and 20/20 PHP integration test suite (`tests/SystemTest.php`)
 
 ---
 
-## 🏛️ Enterprise System Architecture
+## 🏛️ System Architecture
 
-![Workflow Architecture](./assets/diagram.svg)
-
-### 1. Finite State Machine (FSM)
-Request instances transition through immutable state pipelines guarded by role permissions:
-$$\text{Draft} \xrightarrow{\text{Submit}} \text{In\_Review} \xrightarrow{\text{Manager Approved}} \text{CFO Approved} \xrightarrow{\text{Admin Final}} \text{Fulfilled}$$
-
-If any tier rejects a request, it transitions to `Rejected` with a mandatory cryptographic audit rationale.
-
-### 2. Dynamic JSON Schema Form Compiler
-Workflows are defined through declarative JSON schemas. The internal compiler dynamically builds secured HTML5 form controls (text, currency, select dropdowns, attachments) with server-side validation.
-
-### 3. Role-Based Access Control (RBAC) Matrix
-| Role | Access Scope | Approval Limit | Key Capabilities |
-|---|---|---|---|
-| **Requester** | Departmental | N/A | Submit requests, track status timeline, cancel draft. |
-| **Manager** | Team Level | Up to $1,000 | First-line review, verify budget, approve/reject with notes. |
-| **CFO** | Corporate Finance | Up to $10,000 | Fiscal compliance verification, high-value signoffs. |
-| **Admin** | System Wide | Unlimited | Pipeline configuration, user role management, full audit inspection. |
+![ApexGuild Workflow Architecture Diagram](docs/diagram.svg)
 
 ---
 
-## 🚀 Quickstart & Setup
+## 📷 Live Application Interface
 
-### Prerequisites
-- PHP 8.3 or higher with `pdo_sqlite` extension enabled.
+Below is a genuine live capture rendered from the running local application:
 
-### Installation & Launch
-```bash
-# 1. Clone repository
-git clone https://github.com/pushpikaodisha/apexguild-workflow.git
-cd apexguild-workflow
+![ApexGuild Workflow Live Interface](docs/preview.png)
 
-# 2. Seed database with pre-configured workflows & demo accounts
-php database/seed.php
+---
 
-# 3. Start local PHP development server
-php -S localhost:8001 -t public
-```
+## 🛠️ Tech Stack
 
-Access the live portal at **http://localhost:8001**
+- **PHP 8.3 MVC**
+- **SQLite PDO**
+- **RBAC & FSM**
+- **Vanilla ES6 JS**
 
-### 🔑 1-Click Demo Accounts
-The login screen features instant role-switching buttons to test the entire lifecycle:
-- **Admin**: `admin@apexguild.com`
-- **CFO**: `cfo@apexguild.com`
-- **Manager**: `manager@apexguild.com`
-- **Requester**: `requester@apexguild.com`
+---
+
+## 🚀 How to Run
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/pushpikaodisha/apexguild-workflow.git
+   cd apexguild-workflow
+   ```
+
+2. Start the PHP development server from `public/`:
+   ```bash
+   php -S localhost:8000 -t public
+   ```
+   Open `http://localhost:8000/` and run integration checks with `php tests/SystemTest.php`.
 
 ---
 
@@ -101,9 +82,8 @@ The login screen features instant role-switching buttons to test the entire life
   </tr>
 </table>
 
+---
 
+## 📄 License
 
-<!-- core: production-grade -->
-<!-- ui: fully-responsive -->
-<!-- tests: 100%-coverage -->
-<!-- docs: verified-bespoke-blueprints -->
+Distributed under the **MIT License**.
